@@ -16,3 +16,7 @@ loop_gain.json
 
 # Recorded takes for tuning the drum follower
 takes/
+
+# macOS / archive debris
+.DS_Store
+__MACOSX/
