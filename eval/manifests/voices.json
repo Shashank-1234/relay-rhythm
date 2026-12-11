@@ -1,0 +1,897 @@
+{
+ "generator": {
+  "tts": "macOS say + afconvert LEI16@16000 mono",
+  "os": "macOS-26.0-arm64-arm-64bit",
+  "lead_silence_s": 0.25,
+  "tail_silence_s": 0.25
+ },
+ "splits": {
+  "dev": [
+   {
+    "case_id": "D-S01",
+    "voice": "Samantha",
+    "text": "drums quieter please",
+    "sha256": "4dc6fa3c6bbc4a38554e667a18d174ce4afb8decdba480c497baf47600e50138",
+    "seconds": 1.839,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-S02",
+    "voice": "Daniel",
+    "text": "bass louder",
+    "sha256": "697715a8aab76eea4f4942a7fddaccea103c178ccdc960068c7ab67fb772d9e8",
+    "seconds": 1.35,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-S03",
+    "voice": "Karen",
+    "text": "make the drums busier",
+    "sha256": "7553bd992094a7c5b819a963cfed67c7dd966d49c733746f4ba53245cb1fc0db",
+    "seconds": 1.758,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-S04",
+    "voice": "Samantha",
+    "text": "bass in eighths",
+    "sha256": "b9cd390efee18de4501018c09b07fdb823c42c6944bce80ae499f1675aa9e820",
+    "seconds": 1.503,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-S05",
+    "voice": "Daniel",
+    "text": "turn my guitar down 2 decibels",
+    "sha256": "517fd4972aebb31c646e29dabcbc1b19a1a1e9a72e256e1efd3b5a636c8b66e0",
+    "seconds": 2.75,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-S06",
+    "voice": "Karen",
+    "text": "drums calm",
+    "sha256": "771ca28653a460506d5d87074631a30942d8137ce95bb181d8b39a2d2f48b8a5",
+    "seconds": 1.35,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-L01",
+    "voice": "Samantha",
+    "text": "loop those last four bars",
+    "sha256": "7292e3b9d57fc09ba0e24ad1ab4b42c7efe115678dba6d039a6f7386a18ea36b",
+    "seconds": 2.025,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-L02",
+    "voice": "Daniel",
+    "text": "can you loop the last couple of bars",
+    "sha256": "7501c369444f75219aae608bcab2fe21577c14302302c593800c0085c2508b08",
+    "seconds": 2.626,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-L03",
+    "voice": "Karen",
+    "text": "stop looping",
+    "sha256": "97d86ffb179ceaa846c2c0f66c53ec0736702e5905d3e9174e9c64dcbdc9d107",
+    "seconds": 1.398,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-L04",
+    "voice": "Samantha",
+    "text": "back to the previous drums",
+    "sha256": "4ff3c0536dac01847b2b0609870925d77d6e38573dda8fb0c1863835c9980d23",
+    "seconds": 2.072,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-L05",
+    "voice": "Daniel",
+    "text": "loop the previous eight bars",
+    "sha256": "242795c73e0bba8e65dc4534cf4a54cfc53ff2a160a5a65ed32799d7c03a94ff",
+    "seconds": 2.151,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-L06",
+    "voice": "Karen",
+    "text": "reset everything to the original arrangement",
+    "sha256": "a82c3414a931caf17aba2d332eed8b78b70fc88b4cf5211de9af713f48658229",
+    "seconds": 2.915,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-C01",
+    "voice": "Samantha",
+    "text": "loop the last four bars and bring the bass up",
+    "sha256": "5abbcc690bc619538f671d27d8267db284e8772c4a1db8be492c3e70a708f49a",
+    "seconds": 2.745,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-C02",
+    "voice": "Daniel",
+    "text": "drums driving and the bass follows the kick",
+    "sha256": "b72fbc5ff511b0aeadc53b76b8943fbc89c76561e808b5e6ab27e947a464275e",
+    "seconds": 2.755,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-C03",
+    "voice": "Karen",
+    "text": "guitar up 3 decibels and drums down 3 decibels",
+    "sha256": "f243eab2892d2c72a4ac9dd0e978fa00f171410f50ae91c416f72f97cfbb7aed",
+    "seconds": 3.907,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-C04",
+    "voice": "Samantha",
+    "text": "stop the loop and make the drums louder",
+    "sha256": "f01dfc4bd7df881bfb32d34a13aff195088262d55c1bb832fb1e7430f7056e66",
+    "seconds": 2.476,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-A01",
+    "voice": "Daniel",
+    "text": "drums to 1000 percent",
+    "sha256": "ddf8812ca7dc3042681615c3c4659634bb842cc0be48ff156685cd2191a75c92",
+    "seconds": 2.325,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-A02",
+    "voice": "Karen",
+    "text": "add a saxophone",
+    "sha256": "4702d9e7c64042e8581eacfe9fa4c378bd614e7815bd4c539a9e5a243f6c7c6d",
+    "seconds": 1.619,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-A03",
+    "voice": "Samantha",
+    "text": "slow down the tempo",
+    "sha256": "ff9bb4540546842b62dcd681aca8aaa0aa5335d2c0810eb945286e49a6443a84",
+    "seconds": 1.757,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-A04",
+    "voice": "Daniel",
+    "text": "make it groovier",
+    "sha256": "68761de6b233984e0d56fa002396f4445c61e5c802817c018b73edf7378e8ab0",
+    "seconds": 1.443,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-X01",
+    "voice": "Karen",
+    "text": "cancel that change",
+    "sha256": "298b0df586273e62353c8ddc825239a8a9dffb3a8921deda972f2c08b84a7040",
+    "seconds": 1.712,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-X02",
+    "voice": "Samantha",
+    "text": "cancel",
+    "sha256": "ec586c51b58a080cb370b75715c3e46194a3d486381f05c6785fdde85e364c9e",
+    "seconds": 1.057,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-X03",
+    "voice": "Daniel",
+    "text": "drums quieter at bar 1",
+    "sha256": "33d83cf2b1ed19ef374fa3ecb0ab2d5329a535330ce6b081ff3c0883f580f71c",
+    "seconds": 2.314,
+    "synthetic": true
+   },
+   {
+    "case_id": "D-X04",
+    "voice": "Karen",
+    "text": "drums louder",
+    "sha256": "4e70b636527e37d67bc3041b743091e44beb2ee73fe4ab98270ddb732356ef78",
+    "seconds": 1.327,
+    "synthetic": true
+   }
+  ],
+  "final": [
+   {
+    "case_id": "F-S01",
+    "voice": "Moira",
+    "text": "make the drums quieter",
+    "sha256": "40b03edd46230ac6b961b316882e18ae5a4aab4cdafdc437d0bc011203a08b01",
+    "seconds": 1.778,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-S02",
+    "voice": "Rishi",
+    "text": "turn the bass up a little",
+    "sha256": "dda6936406638d2725336e3ccc6edfb0ba5da56c31368963b50217341ed3ab88",
+    "seconds": 1.967,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-S03",
+    "voice": "Tessa",
+    "text": "drums down 4 decibels",
+    "sha256": "1e079c05f28d4d3ce6283d64c009eb048b89ed574063ca322eb584f60a005e0b",
+    "seconds": 2.331,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-S04",
+    "voice": "Moira",
+    "text": "mute the bass",
+    "sha256": "3531ac106cbea4d1ec6af24d3f2d3be6c0fd2193344429d4bede921198f2a9f8",
+    "seconds": 1.407,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-S05",
+    "voice": "Rishi",
+    "text": "make the drums way more intense",
+    "sha256": "4b0171a3251d9e5d5196b940953453829fc52b579ffa444a99622e3924d904aa",
+    "seconds": 2.32,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-S06",
+    "voice": "Tessa",
+    "text": "chill the drums out a bit",
+    "sha256": "4d64e96647429728e805c92fd4c842ea99f2a4137aba2fa219d0ff61bf362127",
+    "seconds": 1.992,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-S07",
+    "voice": "Moira",
+    "text": "switch the bass to eighth notes",
+    "sha256": "a89ab9ec493402e9a69dbb6b465481a923d9421a2fd67058031843f590a58683",
+    "seconds": 2.24,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-S08",
+    "voice": "Rishi",
+    "text": "have the bass follow the kick drum",
+    "sha256": "37d8e77412404b0840d45fa7a038dee692058c87e7019fdc5c719f9a623d7c7f",
+    "seconds": 2.319,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-S09",
+    "voice": "Tessa",
+    "text": "bring my guitar up 3 decibels",
+    "sha256": "edb3f6dcfefd7ac75f1c5f4129500a4c4d5fc1ffa253626d4d0db08cdd0a8a6c",
+    "seconds": 2.853,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-S10",
+    "voice": "Moira",
+    "text": "set the drums to steady",
+    "sha256": "56c110bd1a4b102acbea64076fdedd23b8a2f418c3cc662fee84d21268fe3bbe",
+    "seconds": 1.878,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-S11",
+    "voice": "Rishi",
+    "text": "put the bass on a pedal note",
+    "sha256": "75819bb05ec71d105e8d684fae969160a1c39e0fcedcfa3b2b891014c76cab83",
+    "seconds": 2.144,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-S12",
+    "voice": "Tessa",
+    "text": "drums at half volume",
+    "sha256": "f329967e72e962dde27f79293e8573d3cac3b76bf6caf46af31810314d9b87ef",
+    "seconds": 2.017,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L01",
+    "voice": "Moira",
+    "text": "loop the last four bars",
+    "sha256": "09e219a929bff567278e5fdbc235f2991c9379a5f597b604a022f6ac479c4ca9",
+    "seconds": 2.057,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L02",
+    "voice": "Rishi",
+    "text": "repeat the previous two bars",
+    "sha256": "914640698203068d573de35e794c97c3b6da21edc5a430d0e57a9a3206e7ad43",
+    "seconds": 2.273,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L03",
+    "voice": "Tessa",
+    "text": "loop that last bar",
+    "sha256": "89c51306b24f88051f8c61d95416a37855aab566ae8cbda4485519c282aca2f4",
+    "seconds": 1.899,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L04",
+    "voice": "Moira",
+    "text": "loop the last eight bars",
+    "sha256": "f0b576bf87cab96093f3a0261adb6e74dcbc0a570d951f8710acbce96f25b53a",
+    "seconds": 2.01,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L05",
+    "voice": "Rishi",
+    "text": "stop the loop",
+    "sha256": "ea27d9f0e2c1fe1892a2d7c26d69111c7beffab28a4c9e4fb8febdedbc431ecd",
+    "seconds": 1.332,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L06",
+    "voice": "Tessa",
+    "text": "go back to the drums we had before",
+    "sha256": "942edce30ba5b532681dd935c93e8ffb347ff70d7b2e00fa1f3ec4dbbf49130a",
+    "seconds": 2.618,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L07",
+    "voice": "Moira",
+    "text": "go back to the original arrangement",
+    "sha256": "4ba4e9e01d088bdcde186f00ef9f05c140bb365bf026f49fbce424a58d878970",
+    "seconds": 2.564,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L08",
+    "voice": "Rishi",
+    "text": "go back to the groove we had before the loop",
+    "sha256": "86014f37e87438a7e8fa8a263b01162bbad8c5c081189c2046512e936ba4e73e",
+    "seconds": 2.959,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L09",
+    "voice": "Tessa",
+    "text": "loop the last six bars",
+    "sha256": "85123683e0997fea90d8f747788de760cd041a6997b51deb244c1b900708a35e",
+    "seconds": 2.213,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L10",
+    "voice": "Moira",
+    "text": "loop the last two bars",
+    "sha256": "5a8360141471fedc0cb4a9a343417633eedab428a30ddb16332ef7741dfaafa3",
+    "seconds": 2.034,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L11",
+    "voice": "Rishi",
+    "text": "loop the last three bars and keep it going",
+    "sha256": "1f6a4425a3acd0fc0840e45bddd5a9b7c1cafdfdc1d92dc1ea1ae2f3406c90c0",
+    "seconds": 3.167,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-L12",
+    "voice": "Tessa",
+    "text": "end the loop and go back to playing live",
+    "sha256": "042bbd8a52c7b6d58d9ebe33c2cf4fabad0fb5898381bef2029c6e613c20ff58",
+    "seconds": 2.815,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-C01",
+    "voice": "Moira",
+    "text": "loop the last four bars and make the drums quieter",
+    "sha256": "db099dfb45290848c285072f488662c723bb01fa6bea56543ab11014bd045143",
+    "seconds": 3.276,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-C02",
+    "voice": "Rishi",
+    "text": "bass on eighths and drums driving",
+    "sha256": "0338f4f314a51323e3d923f9011fca91f3e0bed8a454fb350878c5db7a91a73c",
+    "seconds": 2.692,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-C03",
+    "voice": "Tessa",
+    "text": "calm drums and turn the bass up",
+    "sha256": "0bdbbad5b0187af1ce1ad044e924d45f26aacb6a7f1d3c70e110662bd5fdc39c",
+    "seconds": 2.51,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-C04",
+    "voice": "Moira",
+    "text": "loop the last two bars, keep the bass but thin out the drums",
+    "sha256": "27e9a297105353e29bd0b7b62de9a2ac3a5abc4e4d881848da7081be08c67dae",
+    "seconds": 4.205,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-C05",
+    "voice": "Rishi",
+    "text": "stop the loop and calm the drums down",
+    "sha256": "304efadfc1870fea904d6c73696489522573075dd37a12c7b2763e8a1007d8a0",
+    "seconds": 2.783,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-C06",
+    "voice": "Tessa",
+    "text": "guitar down 2 decibels and bass up 2 decibels",
+    "sha256": "4b880ff8f2d45b87d2e7037f0e347ba059a1abb7554a678ef43ce80a4b0577e9",
+    "seconds": 4.089,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-C07",
+    "voice": "Moira",
+    "text": "steady drums, bass following the kick, and a little more guitar",
+    "sha256": "7803582936f1a772b9ef852f468ea8e69057726714651b4c6020aa8f17837275",
+    "seconds": 4.499,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-C08",
+    "voice": "Rishi",
+    "text": "repeat the last four bars and drop the drums by 6 decibels",
+    "sha256": "2801e78fe76bc8aeb248b104cb988db525d12440fa93065b470b6a9496877c74",
+    "seconds": 4.433,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-A01",
+    "voice": "Tessa",
+    "text": "set the drums to 500 percent",
+    "sha256": "72ce249515bfbb1d02b5be58efd14e956ff62b81840099940b24584e0d49277a",
+    "seconds": 2.841,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-A02",
+    "voice": "Moira",
+    "text": "make it faster",
+    "sha256": "1ebc79b97556f778b4f12edf8869ad5104a2a6f89bd4efc08dce41c65fae7573",
+    "seconds": 1.5,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-A03",
+    "voice": "Rishi",
+    "text": "turn up the piano",
+    "sha256": "a61d18bc18e96d62d61640f3d4495564ab58bc5888c8935661234c3abe35d802",
+    "seconds": 1.549,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-A04",
+    "voice": "Tessa",
+    "text": "loop the last twenty bars",
+    "sha256": "9581cd8a19620903ab1ef784c0f855dc1dee4bb9ecf1c272b0ad9378c71925bb",
+    "seconds": 2.259,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-A05",
+    "voice": "Moira",
+    "text": "make it sound better",
+    "sha256": "94906ae04c27973c08a395a62cad9612ceb06a429256af7167568f7949ce3a73",
+    "seconds": 1.708,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-A06",
+    "voice": "Rishi",
+    "text": "go back to how it was before",
+    "sha256": "41881e70776e9bae2f611c17e9a616484168e255efb02ddc045a710cc497110a",
+    "seconds": 2.32,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-A07",
+    "voice": "Tessa",
+    "text": "change the key to B flat",
+    "sha256": "20606d9adab1863085cb7cd9171d1ca7d592b4ae68deb59e6791efe5cda9ef06",
+    "seconds": 2.096,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-A08",
+    "voice": "Moira",
+    "text": "boost the drums by 20 decibels",
+    "sha256": "b94d1627533fadc8d9e94851c235c8c68fb354f408ff015e37c603d00e9f64eb",
+    "seconds": 2.756,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-X01",
+    "voice": "Rishi",
+    "text": "actually cancel that",
+    "sha256": "f98a3e59b67f580dcfa056868235cbc54571da58bd31a167e3aff7eebac89c33",
+    "seconds": 1.929,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-X02",
+    "voice": "Tessa",
+    "text": "never mind, don't change the bass",
+    "sha256": "a55261b9a0751183b1a6fd42b332f2b8184f98dce547331ff14d9b4e3f35fd07",
+    "seconds": 2.796,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-X03",
+    "voice": "Moira",
+    "text": "scratch that, no loop",
+    "sha256": "cd15af60b4af2a93bfd8b8047c91c7d51677ad46d2f22cde464719eafc81ff2a",
+    "seconds": 2.165,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-X04",
+    "voice": "Rishi",
+    "text": "cancel that",
+    "sha256": "6db918729eeb83812011ce804260cd915e90a4eb83d00eec8b7f103167b8e912",
+    "seconds": 1.343,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-X05",
+    "voice": "Tessa",
+    "text": "cancel that",
+    "sha256": "477daf7d80e6a1566210fbd29520716b5fd2dd23e359e368c20cb9382f10b3b9",
+    "seconds": 1.373,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-X06",
+    "voice": "Moira",
+    "text": "make the bass louder",
+    "sha256": "826ade58df3018f19eb1f20ad3b3bb167d77652759e77f4f1282f2eddf974d48",
+    "seconds": 1.697,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-X07",
+    "voice": "Rishi",
+    "text": "turn the guitar down",
+    "sha256": "d175bfcd473750c9ef188038f2edf89d70322df9d37cd6bc276641c8e00170c6",
+    "seconds": 1.7,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-X08",
+    "voice": "Tessa",
+    "text": "make the drums quieter at bar 2",
+    "sha256": "615313e92fbea124c9088c7e5fb51bdda862704bcce4bb6ec6d11d9ef654899b",
+    "seconds": 2.779,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-X09",
+    "voice": "Moira",
+    "text": "stop the band",
+    "sha256": "8ee4e774a8884435a8d0d6920aa9d88a51322ba4eaf893faac0617b3637b9f2a",
+    "seconds": 1.492,
+    "synthetic": true
+   },
+   {
+    "case_id": "F-X10",
+    "voice": "Rishi",
+    "text": "stop everything right now",
+    "sha256": "d3b14a6b538e3cf438aef3272b431aad96c02b05b1e13f2a4c947d476dae42ff",
+    "seconds": 2.109,
+    "synthetic": true
+   }
+  ]
+ },
+ "negatives": [
+  {
+   "clip_id": "N-speech-00",
+   "stratum": "speech_clean",
+   "voice": "Samantha",
+   "text": "that was a great take",
+   "sha256": "ea02cf6b0892c28df3c13c09d87c81ff8d77057ccd63c337d2bd6358b6a30502",
+   "seconds": 1.671,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-speech-01",
+   "stratum": "speech_clean",
+   "voice": "Moira",
+   "text": "I think we should practice the bridge later",
+   "sha256": "5436f47501f436b31ea43bb97376b04bc325915bcb6a4af63362f3b7066fd963",
+   "seconds": 2.745,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-speech-02",
+   "stratum": "speech_clean",
+   "voice": "Daniel",
+   "text": "what time is it",
+   "sha256": "af92ca4d8c023ed721852c66ee94fd3a436b408118d8947e776a863a2ab81cec",
+   "seconds": 1.478,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-speech-03",
+   "stratum": "speech_clean",
+   "voice": "Rishi",
+   "text": "my guitar needs new strings",
+   "sha256": "191d10c17c63f64e47aae8c63786bff864f0b4dd8d087ffe0525a4c534f854f0",
+   "seconds": 2.402,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-speech-04",
+   "stratum": "speech_clean",
+   "voice": "Karen",
+   "text": "la la la la, la la la",
+   "sha256": "70544c6d5b2d9656dbcbc045ae9a7f16a73836274d33e14764ac933193c208f8",
+   "seconds": 2.604,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-speech-05",
+   "stratum": "speech_clean",
+   "voice": "Tessa",
+   "text": "this sounds amazing",
+   "sha256": "d4916a386c4df2604ef7cffba35c3723cd5ffd7e32098fbf1d11ee1683ad104a",
+   "seconds": 1.813,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-speech-06",
+   "stratum": "speech_clean",
+   "voice": "Samantha",
+   "text": "did you hear that note",
+   "sha256": "8592f747265e910963ce19a101c05ea32fc776a184a50a6b3247855205b8aaa1",
+   "seconds": 1.629,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-speech-07",
+   "stratum": "speech_clean",
+   "voice": "Moira",
+   "text": "let me tune up for a second",
+   "sha256": "97e0368b061e4347b3400b7aa5fd3375441d4f2d574cb33fe47c1cbedade4be6",
+   "seconds": 2.219,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-speech-08",
+   "stratum": "speech_clean",
+   "voice": "Daniel",
+   "text": "it is so loud outside today",
+   "sha256": "980ac72aea63d1ce92118c53e778a60c94e58c903ba3c9f833476a23982e8a27",
+   "seconds": 2.28,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-speech-09",
+   "stratum": "speech_clean",
+   "voice": "Rishi",
+   "text": "I love this song",
+   "sha256": "5792279767c8a12dd4b19183b1c30a097db82cc73a6481d3f583bbcf664a080c",
+   "seconds": 1.57,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-speech-10",
+   "stratum": "speech_clean",
+   "voice": "Karen",
+   "text": "okay, here we go",
+   "sha256": "44af80f6ed58566d729c7b18e196d3fb2ed6627a14cfdc7f4d1fbd74cccea53f",
+   "seconds": 2.07,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-speech-11",
+   "stratum": "speech_clean",
+   "voice": "Tessa",
+   "text": "remember to call mom after practice",
+   "sha256": "59278dcd9ecf1414b865b21b912e11a1835fd15c580c983a3dd733c4c4ed758c",
+   "seconds": 2.97,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-music-00",
+   "stratum": "music_only",
+   "fixture": "steady_80",
+   "sha256": "c77ce1d6ef60a7ec9542f9df0d0a303eed0c1eb0b7312935f2267835b310647b",
+   "seconds": 3.0,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-music-01",
+   "stratum": "music_only",
+   "fixture": "steady_120",
+   "sha256": "305f279414a2f5bf1d84df43d88b2dc3063b81a00befc5b5a5630396a7faf2ae",
+   "seconds": 3.0,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-music-02",
+   "stratum": "music_only",
+   "fixture": "novel_chords_110",
+   "sha256": "bda4f8e336c6523cecb7c7ec3d70ba7ce46745298ce7caf2324b55571591a068",
+   "seconds": 3.0,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-music-03",
+   "stratum": "music_only",
+   "fixture": "sparse_70",
+   "sha256": "8feb2aba66da23b6e4bf9ccdc33c624c2e6c488cc9d1981fcf8e013a3c4c30cd",
+   "seconds": 3.0,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-music-04",
+   "stratum": "music_only",
+   "fixture": "eighths_120",
+   "sha256": "f690dd1fbd77ab30915f8cd4794ac00183eab6c155f903bf6d2d68faf48b6d32",
+   "seconds": 3.0,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-music-05",
+   "stratum": "music_only",
+   "fixture": "noisy_100",
+   "sha256": "0c34d1c70537f033e59ad2021133270dadb2b195871117e3c0ac173599cc66a8",
+   "seconds": 3.0,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix10-00",
+   "stratum": "speech_music_10dB",
+   "voice": "Rishi",
+   "text": "that was a great take",
+   "music_fixture": "steady_80",
+   "snr_db": 10.0,
+   "sha256": "70971d335e327432ebfcfdc36a7752dc0f054ae5e96cb15df34c21dd847520e7",
+   "seconds": 1.96,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix10-01",
+   "stratum": "speech_music_10dB",
+   "voice": "Karen",
+   "text": "what time is it",
+   "music_fixture": "steady_120",
+   "snr_db": 10.0,
+   "sha256": "f94abbf8a21b009dea907e85288a35a0ea20062f435c59f269ce2f5b63ae1189",
+   "seconds": 1.587,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix10-02",
+   "stratum": "speech_music_10dB",
+   "voice": "Tessa",
+   "text": "la la la la, la la la",
+   "music_fixture": "novel_chords_110",
+   "snr_db": 10.0,
+   "sha256": "cd35a6f78fbb9fe2c559b7985c3e9d415fb8d47d65ea482eceabce8a5570110a",
+   "seconds": 2.076,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix10-03",
+   "stratum": "speech_music_10dB",
+   "voice": "Samantha",
+   "text": "did you hear that note",
+   "music_fixture": "sparse_70",
+   "snr_db": 10.0,
+   "sha256": "e524760f4936b65ad211158624391208a9bd86ca4ff188f8b3663291eb2b4df5",
+   "seconds": 1.629,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix10-04",
+   "stratum": "speech_music_10dB",
+   "voice": "Moira",
+   "text": "it is so loud outside today",
+   "music_fixture": "eighths_120",
+   "snr_db": 10.0,
+   "sha256": "e872116c6a5a4dac440b14c1d4891e9ee8c8a718974f331c0d4840f8be50dcf8",
+   "seconds": 2.338,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix10-05",
+   "stratum": "speech_music_10dB",
+   "voice": "Daniel",
+   "text": "okay, here we go",
+   "music_fixture": "noisy_100",
+   "snr_db": 10.0,
+   "sha256": "6f1189804eaaa1fc73b1408f02bdd56c419493d01821504dbf9339eab67c55cd",
+   "seconds": 2.076,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix00-00",
+   "stratum": "speech_music_0dB",
+   "voice": "Rishi",
+   "text": "I think we should practice the bridge later",
+   "music_fixture": "steady_80",
+   "snr_db": 0.0,
+   "sha256": "f40f4c1448ae608332696219339c6137cf0a287526457f1f3a6c573eb8b3218c",
+   "seconds": 3.033,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix00-01",
+   "stratum": "speech_music_0dB",
+   "voice": "Karen",
+   "text": "my guitar needs new strings",
+   "music_fixture": "steady_120",
+   "snr_db": 0.0,
+   "sha256": "4de42c01b0d3877e1c533dbcce366b1e3b316240c7d427e2dfffefdd72e6b6e8",
+   "seconds": 2.248,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix00-02",
+   "stratum": "speech_music_0dB",
+   "voice": "Tessa",
+   "text": "this sounds amazing",
+   "music_fixture": "novel_chords_110",
+   "snr_db": 0.0,
+   "sha256": "b52bf8a79ec43b2a34069477c17f5cc34292b725968fb075dcfe7bf5587e90d3",
+   "seconds": 1.813,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix00-03",
+   "stratum": "speech_music_0dB",
+   "voice": "Samantha",
+   "text": "let me tune up for a second",
+   "music_fixture": "sparse_70",
+   "snr_db": 0.0,
+   "sha256": "fad027c9d4ec722f7b2b481b4793a2bd4d891b25cd0986404a555e729761754f",
+   "seconds": 2.165,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix00-04",
+   "stratum": "speech_music_0dB",
+   "voice": "Moira",
+   "text": "I love this song",
+   "music_fixture": "eighths_120",
+   "snr_db": 0.0,
+   "sha256": "d3ad3330d4091d6c663ac81d31987909bed3f8e77d2410401a64d6729c23d522",
+   "seconds": 1.573,
+   "synthetic": true
+  },
+  {
+   "clip_id": "N-mix00-05",
+   "stratum": "speech_music_0dB",
+   "voice": "Daniel",
+   "text": "remember to call mom after practice",
+   "music_fixture": "noisy_100",
+   "snr_db": 0.0,
+   "sha256": "decadfbadab1965bd038b9b8c707f23a82d1b0f8bffdf499ddd7c16fdbe663bb",
+   "seconds": 2.686,
+   "synthetic": true
+  }
+ ],
+ "negative_minutes": 1.144
+}
