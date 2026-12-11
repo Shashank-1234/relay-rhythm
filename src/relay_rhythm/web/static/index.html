@@ -53,7 +53,8 @@
       <h2>Command</h2>
       <div class="row"><input type="text" id="cmd" style="flex:1" placeholder="loop the last four bars and make the drums quieter"></div>
       <div class="row"><select id="planner"><option value="keyword">keyword baseline</option><option value="text_llm">text LLM</option></select>
-        <button class="primary" id="send">Send</button></div>
+        <button class="primary" id="send">Send</button>
+        <button id="ptt" title="hold to talk (voice agent)">Hold to talk</button></div>
       <div id="reply" class="note"></div>
       <details><summary class="note">trace</summary><pre id="trace"></pre></details>
     </section>
@@ -142,6 +143,34 @@ $('send').onclick = async () => {
   $('trace').textContent = JSON.stringify(r.trace ?? r, null, 1);
 };
 $('cmd').addEventListener('keydown', e => { if (e.key === 'Enter') $('send').click(); });
+// Push-to-talk: capture mic only while held, encode 16 kHz mono WAV in the page
+let mic = null, chunks = [], pttSample = null;
+async function pttDown() {
+  if (!sid) return;
+  const st = await api(`/sessions/${sid}/state`); pttSample = st.sample_index;
+  const stream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true}});
+  const ctx = new AudioContext({sampleRate: 16000}); const src = ctx.createMediaStreamSource(stream);
+  const proc = ctx.createScriptProcessor(2048, 1, 1); chunks = [];
+  proc.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  src.connect(proc); proc.connect(ctx.destination); mic = {stream, ctx, proc};
+  $('ptt').textContent = 'listening…';
+}
+async function pttUp() {
+  if (!mic) return; const {stream, ctx, proc} = mic; mic = null;
+  proc.disconnect(); stream.getTracks().forEach(t => t.stop()); const rate = ctx.sampleRate; await ctx.close();
+  $('ptt').textContent = 'Hold to talk';
+  const n = chunks.reduce((a, c) => a + c.length, 0), buf = new ArrayBuffer(44 + 2*n), v = new DataView(buf);
+  const w = (o, s) => [...s].forEach((ch, i) => v.setUint8(o+i, ch.charCodeAt(0)));
+  w(0,'RIFF'); v.setUint32(4, 36+2*n, true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,rate,true); v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,2*n,true);
+  let o = 44; chunks.forEach(c => c.forEach(x => { v.setInt16(o, Math.max(-1, Math.min(1, x)) * 32767, true); o += 2; }));
+  $('reply').textContent = 'thinking…';
+  const r = await fetch(`/sessions/${sid}/voice?ptt_sample=${pttSample}`, {method:'POST', body: buf, headers:{'Content-Type':'audio/wav'}});
+  const j = await r.json();
+  $('reply').textContent = j.detail ? j.detail : `${j.status}${j.message ? ': ' + j.message : ''} · heard "${j.input_transcript || ''}" · $${j.cost_usd}`;
+  $('trace').textContent = JSON.stringify(j, null, 1);
+}
+$('ptt').addEventListener('pointerdown', pttDown); $('ptt').addEventListener('pointerup', pttUp); $('ptt').addEventListener('pointerleave', pttUp);
 init(); poll();
 </script>
 </body>
