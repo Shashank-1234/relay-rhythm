@@ -33,7 +33,7 @@ def broker_up(bootstrap: str, timeout: float = 3.0) -> bool:
 
 
 class KafkaPublisher:
-    def __init__(self, bootstrap: str = "localhost:9092", topic: str = SESSION_TOPIC,
+    def __init__(self, bootstrap: str = "127.0.0.1:9092", topic: str = SESSION_TOPIC,
                  checkpoint: str | Path | None = None, message_timeout_ms: int = 600_000):
         self.topic = topic
         self.producer = Producer({"bootstrap.servers": bootstrap, "enable.idempotence": True, "acks": "all",
