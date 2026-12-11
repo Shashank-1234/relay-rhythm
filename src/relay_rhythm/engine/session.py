@@ -219,10 +219,12 @@ class EngineSession:
             return {"ok": True}
         if msg.kind == "pause":
             self.transport = "paused"
+            self._emit("transport.paused", {})
             return {"ok": True}
         if msg.kind == "resume":
             if self.transport == "paused":
                 self.transport = "playing"
+                self._emit("transport.resumed", {})
             return {"ok": True}
         if msg.kind == "seek":
             return self._seek(int(msg.payload))
@@ -353,7 +355,9 @@ class EngineSession:
         self._emit("plan.scheduled", {"plan_id": plan.plan_id, "command_id": plan.command_id,
                                       "target_bar": plan.target_bar, "predicted_target_sample": predicted,
                                       "operations": [op.model_dump() for op in plan.operations],
-                                      "origin": plan.origin})
+                                      "origin": plan.origin, "resolved": plan.resolved.model_dump(),
+                                      "loop_source": None if plan.loop_source is None else plan.loop_source.model_dump(),
+                                      "stop_loop": plan.stop_loop, "expires_at_sample": plan.expires_at_sample})
         return {"plan_id": plan.plan_id, "status": "scheduled", "target_bar": plan.target_bar,
                 "predicted_target_sample": predicted}
 
