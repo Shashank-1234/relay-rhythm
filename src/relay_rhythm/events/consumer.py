@@ -67,7 +67,7 @@ def effect_key(rec: dict) -> str | None:
 
 class GroupConsumer:
     def __init__(self, group_id: str, store: DurableStore, run_id: str | None = None,
-                 bootstrap: str = "localhost:9092", topic: str = SESSION_TOPIC, from_beginning: bool = True,
+                 bootstrap: str = "127.0.0.1:9092", topic: str = SESSION_TOPIC, from_beginning: bool = True,
                  crash_after_write_before_commit: int | None = None):
         self.group_id = group_id
         self.run_id = run_id or group_id
@@ -81,7 +81,11 @@ class GroupConsumer:
                                   else "latest", "session.timeout.ms": 6000,
                                   "enable.partition.eof": True})
         self._pending: dict[int, int] = {}
-        self.consumer.subscribe([topic], on_revoke=self._on_revoke)
+        self.assigned_at: float | None = None
+        self.consumer.subscribe([topic], on_assign=self._on_assign, on_revoke=self._on_revoke)
+
+    def _on_assign(self, consumer, partitions):
+        self.assigned_at = time.monotonic()
 
     def _on_revoke(self, consumer, partitions):
         self.commit()
@@ -97,13 +101,15 @@ class GroupConsumer:
         last_msg = time.monotonic()
         while time.monotonic() - start < max_s:
             msg = self.consumer.poll(0.2)
+            if self.assigned_at is None:
+                last_msg = time.monotonic()      # idle time counts only once partitions are assigned
             if msg is None:
-                if time.monotonic() - last_msg > idle_s:
+                if time.monotonic() - max(last_msg, self.assigned_at or 0) > idle_s:
                     break
                 continue
             if msg.error():
                 if msg.error().code() == KafkaError._PARTITION_EOF:
-                    if time.monotonic() - last_msg > idle_s:
+                    if time.monotonic() - max(last_msg, self.assigned_at or 0) > idle_s:
                         break
                     continue
                 raise RuntimeError(msg.error())
@@ -130,7 +136,7 @@ class GroupConsumer:
             self.consumer.close()
 
 
-def read_partitions(assignments: list[tuple[int, int, int]], bootstrap: str = "localhost:9092",
+def read_partitions(assignments: list[tuple[int, int, int]], bootstrap: str = "127.0.0.1:9092",
                     topic: str = SESSION_TOPIC, timeout_s: float = 20.0) -> list[tuple[int, int, dict]]:
     """Read explicit [start, end) offset ranges per partition (frozen
     manifest replay). No group, no commits."""
