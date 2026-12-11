@@ -50,7 +50,9 @@ def canonical_trace(events: list[dict]) -> list[dict]:
     for e in events:
         if e["type"] not in ENGINE_OUTCOMES:
             continue
-        p = {k: v for k, v in e.get("payload", {}).items() if k not in ("command_id",)}
+        # JSON round trip so in-memory (tuples) and journaled (lists) payloads compare equal
+        p = json.loads(json.dumps({k: v for k, v in e.get("payload", {}).items() if k != "command_id"},
+                                  default=str))
         if e["type"] == "grid.changed" and p.get("bpm") is not None:
             p["bpm"] = round(p["bpm"], 6)
         out.append({"type": e["type"], "sample": e.get("sample_index"), "payload": p})
