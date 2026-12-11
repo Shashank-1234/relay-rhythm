@@ -33,7 +33,20 @@ def cmd_mcp(args) -> int:
     return 0
 
 
+def cmd_budget(args) -> int:
+    import json
+
+    from .budget.ledger import SpendLedger
+    led = SpendLedger()
+    print(json.dumps({**led.summary(args.run or ""), "remaining_usd": round(led.remaining(), 4),
+                      "ledger": str(led.path)}, indent=1))
+    return 0
+
+
 def add_commands(sub) -> None:
+    b = sub.add_parser("budget", help="show the persistent spend ledger")
+    b.add_argument("--run", help="run id prefix")
+    b.set_defaults(fn=cmd_budget)
     s = sub.add_parser("serve", help="run the local app/API (localhost only)")
     s.add_argument("--port", type=int, default=8765)
     s.add_argument("--runs", default="runs/serve")
