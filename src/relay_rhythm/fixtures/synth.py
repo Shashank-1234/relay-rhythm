@@ -162,7 +162,7 @@ def pcm_sha256(audio: np.ndarray) -> str:
 # Named performances used by tests, the demo and the evaluation. Changing one
 # changes its hash, which the frozen manifests record.
 LIBRARY: dict[str, Performance] = {
-    "demo": Performance("demo", [Segment(16, 100, ["Em", "C", "G", "D"], strum="eighths")], seed=1),
+    "demo": Performance("demo", [Segment(16, 100, ["Em", "C", "G", "D"])], seed=1),
     "steady_65": Performance("steady_65", [Segment(10, 65, ["Am", "F", "C", "G"])], seed=2),
     "steady_80": Performance("steady_80", [Segment(12, 80, ["G", "D", "Em", "C"])], seed=3),
     "steady_100": Performance("steady_100", [Segment(16, 100, ["Em", "C", "G", "D"])], seed=4),
