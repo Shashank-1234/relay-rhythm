@@ -10,11 +10,13 @@ import json
 import queue
 from pathlib import Path
 
+import numpy as np
+
 from fastapi import Body, FastAPI, File, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 
-from ..adapters.wav import WavError, encode_wav
+from ..adapters.wav import WavError, decode_wav, encode_wav, resample
 from ..control.keyword import run_keyword
 from ..control.tools import call_tool, tool_schemas
 from ..fixtures.synth import LIBRARY
@@ -131,6 +133,24 @@ def create_app(host: Host) -> FastAPI:
             if agent is None:
                 raise HTTPException(503, "text LLM planner not configured (needs GEMINI_API_KEY and budget)")
             out = await asyncio.to_thread(agent.run_command, sid, body.text, cid)
+        return JSONResponse(json.loads(json.dumps(out, default=str)))
+
+    @app.post("/sessions/{sid}/voice")
+    async def voice(sid: str, request: Request, ptt_sample: int | None = None):
+        """Push-to-talk utterance as a WAV body (the browser encodes its mic
+        capture). Voice audio is held in memory for this call only: never
+        journaled, mirrored to Kafka or written to disk."""
+        hosted(sid)
+        agent = host.agents.get("voice")
+        if agent is None:
+            raise HTTPException(503, "voice agent not configured (needs GEMINI_API_KEY and budget)")
+        try:
+            audio, rate = decode_wav(await request.body(), max_seconds=15)
+        except WavError as exc:
+            raise HTTPException(400, str(exc))
+        pcm = (np.clip(resample(audio, rate, 16000), -1, 1) * 32767).astype(np.int16)
+        out = await asyncio.to_thread(agent.run_utterance, sid, pcm, None, ptt_sample)
+        out.pop("usage_snapshots", None)
         return JSONResponse(json.loads(json.dumps(out, default=str)))
 
     @app.get("/sessions/{sid}/commands/{cid}")
