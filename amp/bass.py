@@ -126,9 +126,11 @@ class BassLine:
     the beat. Playing something new breaks the match and it goes back to
     following."""
 
-    def __init__(self, synth, chords, octave=0, style="drive", pedal_note=None):
+    def __init__(self, synth, chords, octave=0, style="drive", pedal_note=None, clock=time.perf_counter):
         """pedal_note: pitch class for the 'pedal' style, or None to use the
-        guitar's most common note."""
+        guitar's most common note. clock: the time source shared with the
+        chord detector (perf_counter live; a virtual clock offline)."""
+        self.clock = clock
         self.synth = synth
         self.chords = chords
         self.octave = octave
@@ -151,7 +153,7 @@ class BassLine:
         """Called once per beat by the follower with the grid; records the
         chord of every beat whose audio has fully arrived."""
         self._beat_times[index] = start
-        latest = time.perf_counter() - AUDIO_DELAY
+        latest = self.clock() - AUDIO_DELAY
         for j in sorted(self._beat_times):
             if j in self._history:
                 continue
@@ -232,7 +234,7 @@ class BassLine:
         if predicted is not None:
             self.chord = predicted
         else:
-            latest = time.perf_counter() - AUDIO_DELAY
+            latest = self.clock() - AUDIO_DELAY
             window = LIVE_WINDOW_NOTES if self.chords.note_model is not None else LIVE_WINDOW
             self.chord = self.chords.chord_between(latest - window, latest)
         if self.chord is None:
