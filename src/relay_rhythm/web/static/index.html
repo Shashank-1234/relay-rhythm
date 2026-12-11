@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay Rhythm V2</title>
+<style>
+  :root { --bg:#f6f5f2; --panel:#fff; --ink:#1d1f23; --muted:#6b6f76; --line:#e3e1dc; --accent:#2f5bd3; --ok:#1f8a4c; --warn:#b26a00; --bad:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16171a; --panel:#1f2125; --ink:#e9e9ea; --muted:#9a9ea6; --line:#2e3036; --accent:#7c9bff; --ok:#4cc38a; --warn:#e3a33b; --bad:#ff7a70; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 24px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:12px; }
+  header h1 { font-size:18px; margin:0; } header span { color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns: 340px 1fr; gap:16px; padding:16px 24px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; font-weight:600; }
+  button, select, input[type=text] { font:inherit; padding:7px 10px; border-radius:7px; border:1px solid var(--line); background:var(--panel); color:var(--ink); }
+  button { cursor:pointer; } button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.danger { color:var(--bad); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .stats { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; }
+  .stat b { display:block; font-size:22px; font-variant-numeric: tabular-nums; } .stat small { color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:13px; } td, th { text-align:left; padding:5px 6px; border-bottom:1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th { color:var(--muted); font-weight:600; }
+  #log { height:260px; overflow:auto; font:12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .applied { color:var(--ok); } .late,.rejected,.expired { color:var(--bad); } .cancelled { color:var(--warn); } .scheduled,.committed { color:var(--accent); }
+  #reply { min-height:22px; margin-top:6px; }
+  details pre { max-height:240px; overflow:auto; font-size:12px; }
+  .note { color:var(--muted); font-size:12px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header><h1>Relay Rhythm V2</h1><span>voice/text-controlled backing band &middot; software playback</span></header>
+<main>
+  <div>
+    <section>
+      <h2>Session</h2>
+      <div class="row"><select id="fixture"></select><button class="primary" id="new">New session</button></div>
+      <div class="row"><input type="file" id="wav" accept=".wav,audio/wav"><button id="upload">Upload WAV</button></div>
+      <div class="note">Fixtures are procedurally generated synthetic guitar. Uploads: PCM WAV, &le;25 MB, &le;120 s.</div>
+      <div class="row" style="margin-top:10px">
+        <button id="play">Play</button><button id="pause">Pause</button>
+        <button id="seek0">Restart (new epoch)</button>
+      </div>
+      <div class="row">
+        <button class="danger" id="stopband">Stop band</button><button id="resume">Resume band</button>
+        <button class="danger" id="stopall">Stop playback</button>
+      </div>
+      <div class="note" id="sid">no session</div>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Command</h2>
+      <div class="row"><input type="text" id="cmd" style="flex:1" placeholder="loop the last four bars and make the drums quieter"></div>
+      <div class="row"><select id="planner"><option value="keyword">keyword baseline</option><option value="text_llm">text LLM</option></select>
+        <button class="primary" id="send">Send</button></div>
+      <div id="reply" class="note"></div>
+      <details><summary class="note">trace</summary><pre id="trace"></pre></details>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Export</h2>
+      <div class="row" id="exports"></div>
+      <div class="note">Browser playback of live audio is not provided; the host plays natively (relay serve --audio) or export the rendered WAV.</div>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Now</h2>
+      <div class="stats">
+        <div class="stat"><small>bar / beat</small><b id="barbeat">–</b></div>
+        <div class="stat"><small>tempo (heuristic conf.)</small><b id="bpm">–</b></div>
+        <div class="stat"><small>chord</small><b id="chord">–</b></div>
+        <div class="stat"><small>time</small><b id="time">–</b></div>
+      </div>
+      <table style="margin-top:12px"><tr><th>drums</th><th>drum dB</th><th>bass</th><th>bass dB</th><th>guitar dB</th><th>loop</th><th>band</th><th>grid</th></tr>
+        <tr id="arr"><td colspan="8">–</td></tr></table>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Plans</h2>
+      <table><thead><tr><th>plan</th><th>status</th><th>target bar</th><th>target sample</th><th>applied sample</th><th>reason</th></tr></thead><tbody id="plans"></tbody></table>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Event timeline</h2>
+      <div id="log"></div>
+    </section>
+  </div>
+</main>
+<script>
+let sid = null, es = null;
+const $ = id => document.getElementById(id);
+const api = async (path, opts={}) => { const r = await fetch(path, {headers:{'Content-Type':'application/json'}, ...opts}); return r.json(); };
+const post = (path, body) => api(path, {method:'POST', body: JSON.stringify(body||{})});
+
+async function init() {
+  const f = await api('/api/fixtures');
+  f.fixtures.forEach(x => { const o = document.createElement('option'); o.value = o.textContent = x; if (x==='demo') o.selected = true; $('fixture').appendChild(o); });
+}
+function attach(s) {
+  sid = s.session_id; $('sid').textContent = `${sid} · ${s.input} · ${s.seconds}s · ${s.synthetic ? 'synthetic' : 'uploaded'}`;
+  $('log').innerHTML = '';
+  $('exports').innerHTML = ['mix','guitar','bass','drums'].map(k => `<a href="/sessions/${sid}/render.wav?stem=${k}">${k}.wav</a>`).join(' · ');
+  if (es) es.close();
+  es = new EventSource(`/sessions/${sid}/events`);
+  es.onmessage = () => {};
+  ['bar.started','plan.scheduled','plan.committed','plan.applied','plan.cancelled','plan.rejected','plan.late','plan.expired','local.stop_accompaniment','local.resume_accompaniment','grid.changed','epoch.changed','command.received','command.finished','preview.created','preview.rejected','journal.gap','session.finished','transport.paused','transport.resumed','transport.stopped']
+    .forEach(t => es.addEventListener(t, ev => log(JSON.parse(ev.data))));
+}
+function log(r) {
+  const p = r.payload || {}; const s = r.sample_index != null ? (r.sample_index/44100).toFixed(2)+'s' : '';
+  const extra = p.bar != null ? `bar ${p.bar}` : p.plan_id ? p.plan_id + (p.reason ? ' ' + p.reason : '') : p.status || p.error || '';
+  const d = document.createElement('div'); d.textContent = `${String(r.seq).padStart(4)} ${s.padStart(8)}  ${r.type}  ${extra}`;
+  $('log').prepend(d);
+}
+async function poll() {
+  if (sid) {
+    const st = await api(`/sessions/${sid}/state`);
+    $('barbeat').textContent = st.bar == null ? '–' : `${st.bar} / ${st.beat ?? '–'}`;
+    $('bpm').textContent = st.bpm ? `${st.bpm.toFixed(1)} (${(st.tempo_confidence_heuristic ?? 0).toFixed(2)})` : 'unlocked';
+    $('chord').textContent = st.chord ?? '–';
+    $('time').textContent = st.seconds.toFixed(1) + 's' + (st.finished ? ' done' : st.transport !== 'playing' ? ' ' + st.transport : '');
+    const a = st.arrangement, l = st.loop;
+    $('arr').innerHTML = `<td>${a.drums}</td><td>${a.drum_gain_db}</td><td>${a.bass}</td><td>${a.bass_gain_db}</td><td>${a.guitar_gain_db}</td><td>${l.status}${l.loop_id ? ' ('+l.bars+' bars)' : ''}</td><td>${st.band_muted ? 'stopped' : 'on'}</td><td>v${st.beat_grid_version}${st.grid_locked ? '' : ' unlocked'}</td>`;
+    const t = await api(`/sessions/${sid}/timeline`);
+    $('plans').innerHTML = t.plans.slice(-12).reverse().map(p => `<tr><td>${p.plan_id}</td><td class="${p.status}">${p.status}</td><td>${p.target_bar}</td><td>${p.committed_target_sample ?? p.predicted_target_sample}</td><td>${p.actual_sample ?? ''}</td><td>${p.reason ?? ''}</td></tr>`).join('');
+  }
+  setTimeout(poll, 400);
+}
+$('new').onclick = async () => attach(await post('/sessions', {fixture: $('fixture').value, mode:'paced'}));
+$('upload').onclick = async () => { const f = $('wav').files[0]; if (!f) return; const fd = new FormData(); fd.append('file', f);
+  const r = await fetch('/sessions', {method:'POST', body: fd}); const j = await r.json(); if (r.ok) attach(j); else alert(j.detail); };
+$('play').onclick = () => sid && post(`/sessions/${sid}/play`);
+$('pause').onclick = () => sid && post(`/sessions/${sid}/pause`);
+$('seek0').onclick = () => sid && post(`/sessions/${sid}/seek`, {seconds: 0});
+$('stopband').onclick = () => sid && post(`/sessions/${sid}/stop`, {what:'accompaniment'});
+$('stopall').onclick = () => sid && post(`/sessions/${sid}/stop`, {what:'playback'});
+$('resume').onclick = () => sid && post(`/sessions/${sid}/resume_accompaniment`);
+$('send').onclick = async () => {
+  if (!sid || !$('cmd').value) return;
+  $('reply').textContent = '…';
+  const r = await post(`/sessions/${sid}/commands`, {text: $('cmd').value, planner: $('planner').value});
+  $('reply').textContent = r.detail ? r.detail : `${r.status}${r.message ? ': ' + r.message : ''}${r.plan_id ? ' · ' + r.plan_id : ''}`;
+  $('trace').textContent = JSON.stringify(r.trace ?? r, null, 1);
+};
+$('cmd').addEventListener('keydown', e => { if (e.key === 'Enter') $('send').click(); });
+init(); poll();
+</script>
+</body>
+</html>
