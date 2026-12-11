@@ -47,6 +47,12 @@ class EngineConfig:
     tail_s: float = 0.0
     record_stems: bool = True
     downbeat_mode: str = "first_onset"      # or "v1" (accent-based shift)
+    # Beat-phase calibration: the V1 estimator reports beats ~28 ms late on
+    # the dev fixtures (steady_65/80/100/120, novel_chords_110, noisy_100;
+    # mean signed error +27.6 ms, see docs/decisions.md). Frozen before the
+    # held-out eval_* fixtures were scored. Synthetic plucks only: real
+    # guitar attacks may need a different value.
+    beat_phase_offset_ms: float = -28.0
     initial: Arrangement = field(default_factory=Arrangement)
 
     @property
@@ -624,7 +630,7 @@ class EngineSession:
         obs = self.perception.latest
         est = obs.estimate
         if est is not None:
-            est = (est[0], est[1] + self.epoch_offset / self.rate, est[2])
+            est = (est[0], est[1] + self.epoch_offset / self.rate + self.config.beat_phase_offset_ms / 1000, est[2])
         was_locked, version = self.grid.locked, self.grid.version
         onset = None
         if self.config.downbeat_mode == "first_onset" and self.perception.take_onset is not None:
