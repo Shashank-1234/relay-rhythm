@@ -132,6 +132,7 @@ class EngineSession:
         self._published = None
         self._hold_at: int | None = None
         self._mute_changes: list = []
+        self.serving = False               # True while an EngineRunner thread owns the session
         self._stop_loop_plan = None
         self._last_block = None
         self._hold_cv = threading.Condition()
@@ -170,6 +171,14 @@ class EngineSession:
     # --------------------------------------------------------------- mailbox
     def post(self, kind: str, payload=None) -> Future:
         fut: Future = Future()
+        if not self.serving:
+            # No engine thread (offline caller, or after the runner stopped):
+            # the caller is the only thread, so handle it inline.
+            try:
+                fut.set_result(self._handle(Message(kind, payload, fut)))
+            except Exception as exc:
+                fut.set_exception(exc)
+            return fut
         try:
             self.mailbox.put_nowait(Message(kind, payload, fut))
         except queue.Full:
@@ -240,8 +249,8 @@ class EngineSession:
             total = idx + k
             w, i = divmod(total, n_bars)
             return self.loop.start + (wrap + w) * self.loop.length + offs[i]
-        if not self.grid.locked or self._live_resume_after is not None:
-            return None
+        if not self.grid.locked:
+            return None     # (after a loop stops, the live grid has kept tracking: use it)
         beats_to_downbeat = (-self.grid.count) % 4
         k = bar_number - self.next_bar_number
         if k < 0:

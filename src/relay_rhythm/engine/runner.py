@@ -37,6 +37,7 @@ class EngineRunner:
 
     # ---------------------------------------------------------------- common
     def start(self) -> "EngineRunner":
+        self.session.serving = True
         target = self._run_offline if self.mode == "offline" else self._run_paced
         self._thread = threading.Thread(target=self._guard(target), name=f"engine-{self.session.session_id}",
                                         daemon=True)
@@ -58,6 +59,7 @@ class EngineRunner:
             self._cv.notify_all()
         if self._thread is not None:
             self._thread.join(timeout=10)
+        self.session.serving = False
 
     @property
     def finished(self) -> bool:
