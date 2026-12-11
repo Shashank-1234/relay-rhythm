@@ -109,6 +109,7 @@ class BarContext:
     pattern: str
     profile: np.ndarray | None
     step_seconds: float
+    intensity: float | None = None
     step_samples: list[int] = field(default_factory=list)
     bass_voices: list[Voice] = field(default_factory=list)
 
