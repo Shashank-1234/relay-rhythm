@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  deterministic:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.9"
+      - run: uv python install 3.12
+      - run: uv sync --locked --extra server --extra voice --extra kafka
+      # No provider credentials and no broker here: paid and Kafka tests are opt-in markers.
+      - run: uv run pytest -q
