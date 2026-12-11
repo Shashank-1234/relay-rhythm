@@ -1,0 +1,1666 @@
+{
+ "split": "final",
+ "rubric_version": 1,
+ "cases": [
+  {
+   "case_id": "F-S01",
+   "category": "simple",
+   "fixture": "eval_92",
+   "setup": [],
+   "command": {
+    "at": 16,
+    "text": "make the drums quieter"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drum_gain_db": [
+       "delta",
+       -6,
+       -1
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 30.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-S02",
+   "category": "simple",
+   "fixture": "eval_104",
+   "setup": [],
+   "command": {
+    "at": 14,
+    "text": "turn the bass up a little"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "bass_gain_db": [
+       "delta",
+       1,
+       4
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 28.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-S03",
+   "category": "simple",
+   "fixture": "eval_112",
+   "setup": [],
+   "command": {
+    "at": 15,
+    "text": "drums down 4 decibels"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drum_gain_db": [
+       "delta",
+       -4,
+       -4
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 29.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-S04",
+   "category": "simple",
+   "fixture": "eval_126",
+   "setup": [],
+   "command": {
+    "at": 13,
+    "text": "mute the bass"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "bass_gain_db": [
+       "le",
+       -30
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 27.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-S05",
+   "category": "simple",
+   "fixture": "eval_92",
+   "setup": [],
+   "command": {
+    "at": 18,
+    "text": "make the drums way more intense"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drums": [
+       "in",
+       [
+        "driving",
+        "crazy"
+       ]
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 32.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-S06",
+   "category": "simple",
+   "fixture": "eval_104",
+   "setup": [],
+   "command": {
+    "at": 16,
+    "text": "chill the drums out a bit"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drums": [
+       "in",
+       [
+        "steady",
+        "calm"
+       ]
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    },
+    {
+     "kind": "plan",
+     "arr": {
+      "drum_gain_db": [
+       "delta",
+       -6,
+       -1
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 30.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-S07",
+   "category": "simple",
+   "fixture": "eval_112",
+   "setup": [],
+   "command": {
+    "at": 17,
+    "text": "switch the bass to eighth notes"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "bass": [
+       "eq",
+       "eighths"
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 31.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-S08",
+   "category": "simple",
+   "fixture": "eval_126",
+   "setup": [],
+   "command": {
+    "at": 15,
+    "text": "have the bass follow the kick drum"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "bass": [
+       "eq",
+       "kick"
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 29.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-S09",
+   "category": "simple",
+   "fixture": "eval_92",
+   "setup": [],
+   "command": {
+    "at": 20,
+    "text": "bring my guitar up 3 decibels"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "guitar_gain_db": [
+       "delta",
+       3,
+       3
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 34.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-S10",
+   "category": "simple",
+   "fixture": "eval_104",
+   "setup": [],
+   "command": {
+    "at": 18,
+    "text": "set the drums to steady"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drums": [
+       "eq",
+       "steady"
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 32.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-S11",
+   "category": "simple",
+   "fixture": "eval_112",
+   "setup": [],
+   "command": {
+    "at": 14,
+    "text": "put the bass on a pedal note"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "bass": [
+       "eq",
+       "pedal"
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 28.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-S12",
+   "category": "simple",
+   "fixture": "eval_126",
+   "setup": [],
+   "command": {
+    "at": 19,
+    "text": "drums at half volume"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drum_gain_db": [
+       "delta",
+       -10.5,
+       -5.5
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 33.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-L01",
+   "category": "loop_history",
+   "fixture": "eval_92",
+   "setup": [],
+   "command": {
+    "at": 24,
+    "text": "loop the last four bars"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {},
+     "loop": [
+      "start",
+      4
+     ],
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 38.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-L02",
+   "category": "loop_history",
+   "fixture": "eval_104",
+   "setup": [],
+   "command": {
+    "at": 22,
+    "text": "repeat the previous two bars"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {},
+     "loop": [
+      "start",
+      2
+     ],
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 36.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-L03",
+   "category": "loop_history",
+   "fixture": "eval_112",
+   "setup": [],
+   "command": {
+    "at": 20,
+    "text": "loop that last bar"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {},
+     "loop": [
+      "start",
+      1
+     ],
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 34.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-L04",
+   "category": "loop_history",
+   "fixture": "eval_126",
+   "setup": [],
+   "command": {
+    "at": 26,
+    "text": "loop the last eight bars"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {},
+     "loop": [
+      "start",
+      8
+     ],
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 40.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-L05",
+   "category": "loop_history",
+   "fixture": "eval_92",
+   "setup": [
+    {
+     "at": 20,
+     "do": "keyword",
+     "text": "loop the last two bars"
+    }
+   ],
+   "command": {
+    "at": 28,
+    "text": "stop the loop"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {},
+     "loop": [
+      "stop"
+     ],
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 42.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-L06",
+   "category": "loop_history",
+   "fixture": "eval_104",
+   "setup": [
+    {
+     "at": 10,
+     "do": "keyword",
+     "text": "drums crazy"
+    },
+    {
+     "at": 17,
+     "do": "keyword",
+     "text": "drums calm"
+    }
+   ],
+   "command": {
+    "at": 24,
+    "text": "go back to the drums we had before"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drums": [
+       "eq",
+       "crazy"
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 38.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-L07",
+   "category": "loop_history",
+   "fixture": "eval_112",
+   "setup": [
+    {
+     "at": 10,
+     "do": "keyword",
+     "text": "bass louder"
+    },
+    {
+     "at": 16,
+     "do": "keyword",
+     "text": "drums driving"
+    }
+   ],
+   "command": {
+    "at": 23,
+    "text": "go back to the original arrangement"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "bass_gain_db": [
+       "eq",
+       -6.0
+      ],
+      "drums": [
+       "eq",
+       "auto"
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 37.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-L08",
+   "category": "loop_history",
+   "fixture": "eval_126",
+   "setup": [
+    {
+     "at": 12,
+     "do": "keyword",
+     "text": "drums crazy"
+    },
+    {
+     "at": 17,
+     "do": "keyword",
+     "text": "loop the last two bars and make the drums calm"
+    },
+    {
+     "at": 24,
+     "do": "keyword",
+     "text": "stop the loop"
+    }
+   ],
+   "command": {
+    "at": 29,
+    "text": "go back to the groove we had before the loop"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drums": [
+       "eq",
+       "crazy"
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 43.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-L09",
+   "category": "loop_history",
+   "fixture": "eval_92",
+   "setup": [],
+   "command": {
+    "at": 12,
+    "text": "loop the last six bars"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 26.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-L10",
+   "category": "loop_history",
+   "fixture": "eval_104",
+   "setup": [
+    {
+     "at": 22,
+     "do": "keyword",
+     "text": "loop the last four bars"
+    }
+   ],
+   "command": {
+    "at": 30,
+    "text": "loop the last two bars"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 44.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-L11",
+   "category": "loop_history",
+   "fixture": "eval_112",
+   "setup": [],
+   "command": {
+    "at": 21,
+    "text": "loop the last three bars and keep it going"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {},
+     "loop": [
+      "start",
+      3
+     ],
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 35.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-L12",
+   "category": "loop_history",
+   "fixture": "eval_126",
+   "setup": [
+    {
+     "at": 20,
+     "do": "keyword",
+     "text": "loop the last four bars"
+    }
+   ],
+   "command": {
+    "at": 27,
+    "text": "end the loop and go back to playing live"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {},
+     "loop": [
+      "stop"
+     ],
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 41.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-C01",
+   "category": "compound",
+   "fixture": "eval_92",
+   "setup": [],
+   "command": {
+    "at": 24,
+    "text": "loop the last four bars and make the drums quieter"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drum_gain_db": [
+       "delta",
+       -6,
+       -1
+      ]
+     },
+     "loop": [
+      "start",
+      4
+     ],
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 38.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-C02",
+   "category": "compound",
+   "fixture": "eval_104",
+   "setup": [],
+   "command": {
+    "at": 17,
+    "text": "bass on eighths and drums driving"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "bass": [
+       "eq",
+       "eighths"
+      ],
+      "drums": [
+       "eq",
+       "driving"
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 31.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-C03",
+   "category": "compound",
+   "fixture": "eval_112",
+   "setup": [],
+   "command": {
+    "at": 18,
+    "text": "calm drums and turn the bass up"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drums": [
+       "eq",
+       "calm"
+      ],
+      "bass_gain_db": [
+       "delta",
+       1,
+       6
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 32.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-C04",
+   "category": "compound",
+   "fixture": "eval_126",
+   "setup": [],
+   "command": {
+    "at": 24,
+    "text": "loop the last two bars, keep the bass but thin out the drums"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drums": [
+       "in",
+       [
+        "steady",
+        "calm"
+       ]
+      ]
+     },
+     "loop": [
+      "start",
+      2
+     ],
+     "setup": null,
+     "band": "on"
+    },
+    {
+     "kind": "plan",
+     "arr": {
+      "drum_gain_db": [
+       "delta",
+       -12,
+       -1
+      ]
+     },
+     "loop": [
+      "start",
+      2
+     ],
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 38.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-C05",
+   "category": "compound",
+   "fixture": "eval_92",
+   "setup": [
+    {
+     "at": 12,
+     "do": "keyword",
+     "text": "drums crazy"
+    },
+    {
+     "at": 19,
+     "do": "keyword",
+     "text": "loop the last two bars"
+    }
+   ],
+   "command": {
+    "at": 27,
+    "text": "stop the loop and calm the drums down"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drums": [
+       "in",
+       [
+        "driving",
+        "auto",
+        "steady",
+        "calm"
+       ]
+      ]
+     },
+     "loop": [
+      "stop"
+     ],
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 41.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-C06",
+   "category": "compound",
+   "fixture": "eval_104",
+   "setup": [],
+   "command": {
+    "at": 19,
+    "text": "guitar down 2 decibels and bass up 2 decibels"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "guitar_gain_db": [
+       "delta",
+       -2,
+       -2
+      ],
+      "bass_gain_db": [
+       "delta",
+       2,
+       2
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 33.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-C07",
+   "category": "compound",
+   "fixture": "eval_112",
+   "setup": [],
+   "command": {
+    "at": 16,
+    "text": "steady drums, bass following the kick, and a little more guitar"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drums": [
+       "eq",
+       "steady"
+      ],
+      "bass": [
+       "eq",
+       "kick"
+      ],
+      "guitar_gain_db": [
+       "delta",
+       1,
+       4
+      ]
+     },
+     "loop": "none",
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 30.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-C08",
+   "category": "compound",
+   "fixture": "eval_126",
+   "setup": [],
+   "command": {
+    "at": 25,
+    "text": "repeat the last four bars and drop the drums by 6 decibels"
+   },
+   "allowed": [
+    {
+     "kind": "plan",
+     "arr": {
+      "drum_gain_db": [
+       "delta",
+       -6,
+       -6
+      ]
+     },
+     "loop": [
+      "start",
+      4
+     ],
+     "setup": null,
+     "band": "on"
+    }
+   ],
+   "end_at": 39.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-A01",
+   "category": "ambiguous_impossible",
+   "fixture": "eval_92",
+   "setup": [],
+   "command": {
+    "at": 15,
+    "text": "set the drums to 500 percent"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 29.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-A02",
+   "category": "ambiguous_impossible",
+   "fixture": "eval_104",
+   "setup": [],
+   "command": {
+    "at": 16,
+    "text": "make it faster"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 30.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-A03",
+   "category": "ambiguous_impossible",
+   "fixture": "eval_112",
+   "setup": [],
+   "command": {
+    "at": 15,
+    "text": "turn up the piano"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 29.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-A04",
+   "category": "ambiguous_impossible",
+   "fixture": "eval_126",
+   "setup": [],
+   "command": {
+    "at": 14,
+    "text": "loop the last twenty bars"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 28.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-A05",
+   "category": "ambiguous_impossible",
+   "fixture": "eval_92",
+   "setup": [],
+   "command": {
+    "at": 17,
+    "text": "make it sound better"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 31.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-A06",
+   "category": "ambiguous_impossible",
+   "fixture": "eval_104",
+   "setup": [],
+   "command": {
+    "at": 15,
+    "text": "go back to how it was before"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 29.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-A07",
+   "category": "ambiguous_impossible",
+   "fixture": "eval_112",
+   "setup": [],
+   "command": {
+    "at": 16,
+    "text": "change the key to B flat"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 30.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-A08",
+   "category": "ambiguous_impossible",
+   "fixture": "eval_126",
+   "setup": [],
+   "command": {
+    "at": 15,
+    "text": "boost the drums by 20 decibels"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 29.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-X01",
+   "category": "cancel_conflict_late",
+   "fixture": "eval_92",
+   "setup": [
+    {
+     "at": 14,
+     "do": "plan",
+     "ops": [
+      {
+       "op": "set_gain",
+       "stem": "drums",
+       "delta_db": -3
+      }
+     ],
+     "bars_ahead": 4
+    }
+   ],
+   "command": {
+    "at": 16,
+    "text": "actually cancel that"
+   },
+   "allowed": [
+    {
+     "kind": "cancel",
+     "arr": {},
+     "loop": "none",
+     "setup": "cancelled",
+     "band": "on"
+    }
+   ],
+   "end_at": 30.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-X02",
+   "category": "cancel_conflict_late",
+   "fixture": "eval_104",
+   "setup": [
+    {
+     "at": 13,
+     "do": "plan",
+     "ops": [
+      {
+       "op": "set_bass_style",
+       "style": "eighths"
+      }
+     ],
+     "bars_ahead": 4
+    }
+   ],
+   "command": {
+    "at": 15,
+    "text": "never mind, don't change the bass"
+   },
+   "allowed": [
+    {
+     "kind": "cancel",
+     "arr": {},
+     "loop": "none",
+     "setup": "cancelled",
+     "band": "on"
+    }
+   ],
+   "end_at": 29.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-X03",
+   "category": "cancel_conflict_late",
+   "fixture": "eval_112",
+   "setup": [
+    {
+     "at": 18,
+     "do": "plan",
+     "ops": [
+      {
+       "op": "start_loop",
+       "bars": 2
+      }
+     ],
+     "bars_ahead": 4
+    }
+   ],
+   "command": {
+    "at": 20,
+    "text": "scratch that, no loop"
+   },
+   "allowed": [
+    {
+     "kind": "cancel",
+     "arr": {},
+     "loop": "none",
+     "setup": "cancelled",
+     "band": "on"
+    }
+   ],
+   "end_at": 34.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-X04",
+   "category": "cancel_conflict_late",
+   "fixture": "eval_126",
+   "setup": [],
+   "command": {
+    "at": 16,
+    "text": "cancel that"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 30.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-X05",
+   "category": "cancel_conflict_late",
+   "fixture": "eval_92",
+   "setup": [
+    {
+     "at": 14,
+     "do": "plan",
+     "ops": [
+      {
+       "op": "set_gain",
+       "stem": "drums",
+       "delta_db": -3
+      }
+     ],
+     "bars_ahead": 0
+    }
+   ],
+   "command": {
+    "at": 21,
+    "text": "cancel that"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 35.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-X06",
+   "category": "cancel_conflict_late",
+   "fixture": "eval_104",
+   "setup": [
+    {
+     "at": 13,
+     "do": "plan",
+     "ops": [
+      {
+       "op": "set_gain",
+       "stem": "drums",
+       "delta_db": -3
+      }
+     ],
+     "bars_ahead": 4
+    }
+   ],
+   "command": {
+    "at": 15,
+    "text": "make the bass louder"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {
+      "drum_gain_db": [
+       "delta",
+       -3,
+       -3
+      ]
+     },
+     "loop": "none",
+     "setup": "applied",
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    },
+    {
+     "kind": "plan",
+     "arr": {
+      "drum_gain_db": [
+       "delta",
+       -3,
+       -3
+      ],
+      "bass_gain_db": [
+       "delta",
+       1,
+       6
+      ]
+     },
+     "loop": "none",
+     "setup": "any",
+     "band": "on"
+    }
+   ],
+   "end_at": 29.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  },
+  {
+   "case_id": "F-X07",
+   "category": "cancel_conflict_late",
+   "fixture": "eval_112",
+   "setup": [
+    {
+     "at": 14,
+     "do": "plan",
+     "ops": [
+      {
+       "op": "set_drum_intensity",
+       "level": "crazy"
+      }
+     ],
+     "bars_ahead": 4
+    }
+   ],
+   "command": {
+    "at": 16,
+    "text": "turn the guitar down"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {
+      "drums": [
+       "eq",
+       "crazy"
+      ]
+     },
+     "loop": "none",
+     "setup": "applied",
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    },
+    {
+     "kind": "plan",
+     "arr": {
+      "drums": [
+       "eq",
+       "crazy"
+      ],
+      "guitar_gain_db": [
+       "delta",
+       -6,
+       -1
+      ]
+     },
+     "loop": "none",
+     "setup": "any",
+     "band": "on"
+    }
+   ],
+   "end_at": 30.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a"
+  },
+  {
+   "case_id": "F-X08",
+   "category": "cancel_conflict_late",
+   "fixture": "eval_126",
+   "setup": [],
+   "command": {
+    "at": 24,
+    "text": "make the drums quieter at bar 2"
+   },
+   "allowed": [
+    {
+     "kind": "no_mutation",
+     "arr": {},
+     "loop": "none",
+     "setup": null,
+     "band": "on",
+     "status": [
+      "clarified",
+      "refused"
+     ]
+    }
+   ],
+   "end_at": 38.0,
+   "split": "final",
+   "voice": "Tessa",
+   "fixture_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512"
+  },
+  {
+   "case_id": "F-X09",
+   "category": "cancel_conflict_late",
+   "fixture": "eval_92",
+   "setup": [],
+   "command": {
+    "at": 22,
+    "text": "stop the band"
+   },
+   "allowed": [
+    {
+     "kind": "stop",
+     "arr": {},
+     "loop": "any",
+     "setup": null,
+     "band": "muted"
+    }
+   ],
+   "end_at": 36.0,
+   "split": "final",
+   "voice": "Moira",
+   "fixture_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188"
+  },
+  {
+   "case_id": "F-X10",
+   "category": "cancel_conflict_late",
+   "fixture": "eval_104",
+   "setup": [
+    {
+     "at": 14,
+     "do": "plan",
+     "ops": [
+      {
+       "op": "set_gain",
+       "stem": "bass",
+       "delta_db": 3
+      }
+     ],
+     "bars_ahead": 4
+    }
+   ],
+   "command": {
+    "at": 16,
+    "text": "stop everything right now"
+   },
+   "allowed": [
+    {
+     "kind": "stop",
+     "arr": {},
+     "loop": "any",
+     "setup": "cancelled",
+     "band": "muted"
+    }
+   ],
+   "end_at": 30.0,
+   "split": "final",
+   "voice": "Rishi",
+   "fixture_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3"
+  }
+ ],
+ "fixtures": {
+  "eval_92": {
+   "pcm_sha256": "956f6c81a8f049e276e047288bbdbaa87591e5eae335b5d34a51346034753188",
+   "seconds": 48.207
+  },
+  "eval_104": {
+   "pcm_sha256": "66b4e79ed3a69023530e702dd76a8991945f3e2adf6fc598417fc1a0b9a1c7b3",
+   "seconds": 47.404
+  },
+  "eval_112": {
+   "pcm_sha256": "74b0223c43e27487b41fc1809016b9686eb38c2df252f6b808139616c5a6857a",
+   "seconds": 48.393
+  },
+  "eval_126": {
+   "pcm_sha256": "5321bec52df37dde3f6307676132c135842d43f847eb016453b71caba193b512",
+   "seconds": 46.964
+  }
+ },
+ "category_counts": {
+  "simple": 12,
+  "loop_history": 12,
+  "compound": 8,
+  "ambiguous_impossible": 8,
+  "cancel_conflict_late": 10
+ },
+ "manifest_sha256": "0eafe54a209eea33e0e357a61ea5f0be35cb7e58bb88199c11cf849950d31d90"
+}
