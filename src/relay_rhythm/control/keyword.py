@@ -14,7 +14,8 @@ import re
 from .service import CommandService
 
 NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
-           "a": 1, "single": 1, "couple": 2}
+           "a": 1, "single": 1, "couple": 2, "nine": 9, "ten": 10, "twelve": 12, "sixteen": 16,
+           "twenty": 20}
 STEM_WORDS = {"drums": ["drum", "drums", "beat", "percussion", "kit"],
               "bass": ["bass", "bassline", "bass line", "low end"],
               "guitar": ["guitar", "my playing", "me"]}
@@ -39,8 +40,41 @@ def _stem(text: str) -> str | None:
     return found[0] if len(found) == 1 else ("drums" if "drums" in found else (found[0] if found else None))
 
 
+RECALL_ORIGINAL = ["original", "reset", "from the start", "default arrangement", "how it started"]
+RECALL_PREVIOUS = ["go back", "like before", "previous groove", "back to before", "as it was", "undo", "revert",
+                   "back to the previous", "had before", "previous drums", "previous arrangement"]
+
+
 def parse(text: str) -> dict:
-    """Text -> {"kind": ..., ...}. Pure; no engine access."""
+    """Text -> {"kind": ..., ...}. Pure; no engine access. Compound commands
+    are split into clauses ("and", "but", commas) and merged; a clause that
+    yields nothing (e.g. "keep the bass") is ignored if another clause acts."""
+    t = text.lower().strip().rstrip(".!?")
+    clauses = [c for c in re.split(r",|;|\band\b|\bbut\b|\bthen\b", t) if c.strip()]
+    if len(clauses) <= 1:
+        return _parse_clause(t)
+    parts = [_parse_clause(c) for c in clauses]
+    for kind in ("local_stop", "cancel"):
+        if any(p["kind"] == kind for p in parts):
+            return next(p for p in parts if p["kind"] == kind)
+    acting = [p for p in parts if p["kind"] != "clarify"]
+    if not acting:
+        return parts[0]
+    ops, seen = [], set()
+    for p in acting:
+        for op in p.get("ops", []):
+            key = (op["op"], op.get("stem"))
+            if key not in seen:
+                seen.add(key)
+                ops.append(op)
+    recall = next((p for p in acting if p["kind"] == "recall_previous"), None)
+    if recall is not None:
+        return {**recall, "ops": ops}
+    target = next((p["target"] for p in acting if p.get("target", {}).get("when") == "bar"), {"when": "next_bar"})
+    return {"kind": "plan", "ops": ops, "target": target}
+
+
+def _parse_clause(text: str) -> dict:
     t = " " + text.lower().strip().rstrip(".!?") + " "
     t = re.sub(r"[,;]", " ", t)
     if re.fullmatch(r"\s*(stop|stop everything|stop the band|stop it|halt|kill it)\s*", t):
@@ -52,7 +86,7 @@ def parse(text: str) -> dict:
                 "drop the loop", "kill the loop"]):
         ops.append({"op": "stop_loop"})
     elif _has(t, ["loop", "repeat"]):
-        m = re.search(r"\b(?:last|previous|past)\s+(\d+|\w+)\s+bars?\b", t) or re.search(r"\b(\d+|\w+)\s+bars?\b", t)
+        m = re.search(r"\b(?:last|previous|past)\s+(\d+|\w+)\s+(?:of\s+)?bars?\b", t) or re.search(r"\b(\d+|\w+)\s+bars?\b", t)
         n = None
         if m:
             tok = m.group(1)
@@ -62,8 +96,10 @@ def parse(text: str) -> dict:
         if n is None:
             return {"kind": "clarify", "message": "How many bars should I loop?"}
         ops.append({"op": "start_loop", "bars": n})
-    if _has(t, ["go back", "like before", "previous groove", "back to before", "as it was", "undo", "revert"]):
-        return {"kind": "recall_previous", "ops": ops}
+    if _has(t, RECALL_ORIGINAL):
+        return {"kind": "recall_previous", "ops": ops, "which": "original"}
+    if _has(t, RECALL_PREVIOUS):
+        return {"kind": "recall_previous", "ops": ops, "which": "previous"}
     stem = _stem(t)
     pct = re.search(r"(\d+(?:\.\d+)?)\s*(?:%|percent)", t)
     db = re.search(r"(-?\d+(?:\.\d+)?)\s*(?:db|decibels?)", t)
@@ -141,7 +177,8 @@ def run_keyword(service: CommandService, session_id: str, text: str, command_id:
             if len(arrs) < 2:
                 service.respond(session_id, cid, "refuse", "There is no earlier arrangement to go back to.")
                 return {**service.command_status(cid), "trace": trace}
-            ops = ops + [{"op": "recall_arrangement", "arrangement_id": arrs[-2]["arrangement_id"]}]
+            pick = arrs[0] if p.get("which") == "original" else arrs[-2]
+            ops = ops + [{"op": "recall_arrangement", "arrangement_id": pick["arrangement_id"]}]
         pv = service.preview_plan(session_id, cid, ops, target)
         trace.append(pv)
         if not pv.get("ok"):
