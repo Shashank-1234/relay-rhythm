@@ -469,6 +469,8 @@ class CommandService:
             for rec in self.commands.values():
                 if rec.plan_id == plan_id:
                     rec.status = "cancelled"
+            if command_id in self.commands:
+                self.finish_command(command_id, "cancelled", f"cancelled {plan_id}")
         self._emit(session_id, "cancel.result", {"plan_id": plan_id, "status": res["status"]})
         return {"ok": res["status"] == "cancelled", **res}
 
@@ -480,13 +482,15 @@ class CommandService:
         return pend[-1] if pend else None
 
     # ------------------------------------------------------- local controls
-    def stop(self, session_id: str, what: str = "accompaniment") -> dict:
+    def stop(self, session_id: str, what: str = "accompaniment", command_id: str | None = None) -> dict:
         """Immediate local control; never depends on a model or broker."""
         s = self._session(session_id)
         if s is None:
             return err("unknown_session", "no such session")
         kind = "stop_accompaniment" if what == "accompaniment" else "stop_playback"
         res = s.post(kind).result(timeout=ENGINE_TIMEOUT_S)
+        if command_id in self.commands:
+            self.finish_command(command_id, "applied", f"stopped the {'band' if kind == 'stop_accompaniment' else 'playback'}")
         return {"ok": True, **res}
 
     def resume_accompaniment(self, session_id: str) -> dict:

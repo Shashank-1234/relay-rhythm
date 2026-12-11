@@ -117,7 +117,7 @@ def call_tool(service: CommandService, name: str, args: dict) -> dict:
     if name == "respond_to_user":
         return service.respond(a.session_id, a.command_id, a.kind, a.message)
     if name == "stop_accompaniment":
-        return service.stop(a.session_id, "accompaniment")
+        return service.stop(a.session_id, "accompaniment", a.command_id)
     raise AssertionError(name)
 
 
