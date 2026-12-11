@@ -6,8 +6,6 @@ no microcontroller in between.
 import glob
 import time
 
-import serial
-
 # Which relay the solenoid is wired to. The first board's channel 1 stopped
 # passing current - most likely its contacts burned, from switching the
 # solenoid with no flyback diode across it (a 1N4007/1N5819 across the
@@ -44,6 +42,7 @@ class Relay:
         self.channel = channel or DEFAULT_CHANNEL
         self._on = relay_command(self.channel, True)
         self._off = relay_command(self.channel, False)
+        import serial  # only the physical relay needs pyserial
         self._serial = serial.Serial(self.port, 9600, timeout=1)
         time.sleep(0.5)  # let the board settle after the port opens
 
