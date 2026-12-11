@@ -177,6 +177,12 @@ LIBRARY: dict[str, Performance] = {
     "novel_chords_110": Performance("novel_chords_110", [Segment(12, 110, ["E", "F#m", "C#m", "A", "B", "G#m", "D", "Em",
                                                                         "C", "G", "Am", "F"])], seed=12),
     "noisy_100": Performance("noisy_100", [Segment(12, 100, ["Em", "C", "G", "D"])], seed=13, noise_db=-40),
+    # Held-out command-evaluation fixtures (final split only; tempos and
+    # progressions not used for development)
+    "eval_92": Performance("eval_92", [Segment(18, 92, ["Am", "F", "C", "G"])], seed=21),
+    "eval_104": Performance("eval_104", [Segment(20, 104, ["D", "Bm", "G", "A"])], seed=22),
+    "eval_112": Performance("eval_112", [Segment(22, 112, ["E", "C#m", "A", "B", "E", "G#m", "A", "B"])], seed=23),
+    "eval_126": Performance("eval_126", [Segment(24, 126, ["C", "G", "Am", "F"])], seed=24),
 }
 
 
