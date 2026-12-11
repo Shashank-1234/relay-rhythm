@@ -116,6 +116,13 @@ class EngineRunner:
         t0 = time.monotonic_ns()
         k = 0
         while not self._stop:
+            if s.transport == "paused":
+                # Hold the timeline still; don't build a backlog to race through later
+                s.drain()
+                s._publish()
+                time.sleep(0.01)
+                t0 += int(0.01 * 1e9)
+                continue
             due = t0 + k * block_ns
             now = time.monotonic_ns()
             if now < due:
