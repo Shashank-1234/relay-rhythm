@@ -20,3 +20,16 @@ takes/
 # macOS / archive debris
 .DS_Store
 __MACOSX/
+
+# V2 local artifacts (never commit raw runs, audio, secrets)
+.env
+.env.*
+!.env.example
+runs/
+out/
+*.wav
+!tests/fixtures/*.wav
+*.sqlite
+*.db
+.pytest_cache/
+.hypothesis/
