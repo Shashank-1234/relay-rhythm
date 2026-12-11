@@ -118,7 +118,8 @@ class LiveAgent:
         return client.aio.live.connect(model=self.model, config=self._config())
 
     def run_utterance(self, session_id: str, pcm16: np.ndarray, command_id: str | None = None,
-                      engine_reference_sample: int | None = None, armed: bool = True) -> dict:
+                      engine_reference_sample: int | None = None, armed: bool = True,
+                      before_press=None) -> dict:
         """pcm16: int16 mono at 16 kHz containing the whole PTT window."""
         if not armed:
             # PTT not pressed: nothing is sent anywhere, nothing can change.
@@ -131,7 +132,8 @@ class LiveAgent:
         result = {"model": self.model, "prompt_sha256": PROMPT_SHA256, "backend": self.backend.kind,
                   "speech_s": round(speech_s, 3), "provider_request": True}
         try:
-            result.update(asyncio.run(self._run(session_id, pcm16, command_id, engine_reference_sample)))
+            result.update(asyncio.run(self._run(session_id, pcm16, command_id, engine_reference_sample,
+                                                before_press)))
         except Exception as exc:
             result.setdefault("error", f"{type(exc).__name__}: {str(exc)[:200]}")
         usd, rule = settle_usd(self.model, result.get("usage_snapshots", []))
@@ -152,7 +154,7 @@ class LiveAgent:
                            "stages_ns": st["stages_ns"]})
         return result
 
-    async def _run(self, session_id, pcm16, command_id, ref_sample) -> dict:
+    async def _run(self, session_id, pcm16, command_id, ref_sample, before_press=None) -> dict:
         from google.genai import types
         out = {"tool_calls": [], "usage_snapshots": [], "audio_out_bytes": 0, "cancelled_ids": [],
                "input_transcript": "", "output_transcript": "", "timeline_ns": {}}
@@ -161,6 +163,8 @@ class LiveAgent:
         async with self.connect() as live:
             tl["connected"] = time.monotonic_ns()
             out["handshake_ms"] = (tl["connected"] - tl["connect_start"]) / 1e6
+            if before_press is not None:          # warm session: wait for the scripted PTT moment
+                await asyncio.to_thread(before_press)
             rec = self.service.begin_command(session_id, "<voice>", "voice", command_id, ref_sample,
                                              received_ns=time.monotonic_ns())
             cid = rec["command_id"]
