@@ -47,6 +47,10 @@ class Journal:
         """Continue sequence numbers after a restart instead of reusing them."""
         if not self.path.exists():
             return
+        with self.path.open("rb+") as f:
+            f.seek(0, os.SEEK_END)
+            if f.tell() and (f.seek(-1, os.SEEK_END) or f.read(1) != b"\n"):
+                f.write(b"\n")      # terminate a torn tail so the next record isn't glued onto it
         with self.path.open() as f:
             for line in f:
                 try:
